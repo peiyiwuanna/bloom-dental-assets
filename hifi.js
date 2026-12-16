@@ -188,8 +188,7 @@
       var book = document.createElement('a');
       book.className = 'mnav-cta';
       book.href = cta ? cta.getAttribute('href') : '#';
-      book.target = '_blank';
-      book.rel = 'noopener';
+      /* Same tab on purpose: a new tab breaks Curve's ad tracking to the booking portal. */
       book.textContent = cta ? cta.textContent.trim() : 'Book appointment';
       box.appendChild(book);
 
@@ -273,6 +272,8 @@
       var navCta = document.querySelector('.nav-cta');
       var BOOK = navCta ? navCta.getAttribute('href') : '#';
 
+      /* The Book link must stay same-tab (no target="_blank"): a new tab breaks
+         Curve's ad tracking to the booking portal. */
       var bar = document.createElement('div');
       bar.className = 'abar' + (isEmergency ? ' emg' : '');
       var callLabel = isEmergency ? 'Call now' : 'Call';
@@ -280,7 +281,7 @@
       bar.innerHTML =
         '<span class="abar-scrim" aria-hidden="true"></span>' +
         '<a class="abar-call" href="' + PHONE + '">' + phoneSvg + callLabel + '</a>' +
-        '<a class="abar-book" href="' + BOOK + '" target="_blank" rel="noopener">' + bookLabel + '</a>';
+        '<a class="abar-book" href="' + BOOK + '">' + bookLabel + '</a>';
       document.body.appendChild(bar);
 
       /* Direction-driven, with a movement threshold so the small back-and-forth
